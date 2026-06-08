@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Endangered Species Research Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>Amazon Species Portal</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#species" class="nav-link">Species</a></li>
+                <li><a href="#statistics" class="nav-link">Statistics</a></li>
+                <li><a href="#map" class="nav-link">Map</a></li>
+                <li><a href="#references" class="nav-link">References</a></li>
+                <li><button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <h1>Amazon Endangered Species Research Portal</h1>
+            <p>Protecting the biodiversity of the world's largest rainforest</p>
+            <button class="cta-btn" onclick="document.getElementById('species').scrollIntoView({behavior: 'smooth'})">
+                Explore Species
+            </button>
+        </div>
+    </header>
+
+    <!-- Search and Filter Section -->
+    <section class="search-filter">
+        <div class="container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search species by name or scientific name...">
+            </div>
+            
+            <div class="filter-box">
+                <select id="statusFilter" class="filter-select">
+                    <option value="">All Conservation Status</option>
+                    <option value="Critically Endangered">Critically Endangered</option>
+                    <option value="Endangered">Endangered</option>
+                    <option value="Vulnerable">Vulnerable</option>
+                </select>
+                
+                <select id="typeFilter" class="filter-select">
+                    <option value="">All Species Types</option>
+                    <option value="Mammal">Mammal</option>
+                    <option value="Bird">Bird</option>
+                    <option value="Reptile">Reptile</option>
+                    <option value="Marine Mammal">Marine Mammal</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Species Grid -->
+    <section class="species-grid" id="species">
+        <div class="container">
+            <h2 class="section-title">Endangered Species of the Amazon</h2>
+            <div id="speciesContainer" class="grid"></div>
+        </div>
+    </section>
+
+    <!-- Statistics Dashboard -->
+    <section class="statistics" id="statistics">
+        <div class="container">
+            <h2 class="section-title">Conservation Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                    <h3>10</h3>
+                    <p>Species Monitored</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>4</h3>
+                    <p>Critically Endangered</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>68%</h3>
+                    <p>Population Decline Rate</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>550M</h3>
+                    <p>Amazon Area (km²)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amazon Map Section -->
+    <section class="map-section" id="map">
+        <div class="container">
+            <h2 class="section-title">Amazon Rainforest Geographic Distribution</h2>
+            <div class="map-container">
+                <svg viewBox="0 0 960 600" class="amazon-map">
+                    <!-- Simplified Amazon Rainforest Map -->
+                    <defs>
+                        <pattern id="rainforest" patternUnits="userSpaceOnUse" width="10" height="10">
+                            <rect width="10" height="10" fill="#1a7d2e"/>
+                            <circle cx="2" cy="2" r="1" fill="#15632e"/>
+                            <circle cx="7" cy="7" r="1" fill="#15632e"/>
+                        </pattern>
+                    </defs>
+                    
+                    <!-- Countries outline -->
+                    <rect x="50" y="50" width="860" height="500" fill="#e8f4f8" stroke="#999" stroke-width="2"/>
+                    
+                    <!-- Amazon Basin -->
+                    <ellipse cx="450" cy="280" rx="350" ry="220" fill="url(#rainforest)" opacity="0.8"/>
+                    
+                    <!-- River systems -->
+                    <path d="M 450 80 Q 480 150, 470 200 Q 460 250, 480 300 Q 500 350, 480 420" 
+                          stroke="#1e90ff" stroke-width="3" fill="none" opacity="0.6"/>
+                    <path d="M 300 200 Q 400 240, 450 280 Q 500 300, 600 320" 
+                          stroke="#1e90ff" stroke-width="2" fill="none" opacity="0.5"/>
+                    
+                    <!-- Species distribution points -->
+                    <circle cx="420" cy="200" r="8" fill="#ff6b6b" class="distribution-point" title="Jaguar Territory"/>
+                    <circle cx="480" cy="300" r="8" fill="#4ecdc4" class="distribution-point" title="River Dolphin Habitat"/>
+                    <circle cx="350" cy="350" r="8" fill="#45b7d1" class="distribution-point" title="Giant Otter Range"/>
+                    <circle cx="550" cy="250" r="8" fill="#f9ca24" class="distribution-point" title="Harpy Eagle Range"/>
+                    <circle cx="400" cy="320" r="8" fill="#6c5ce7" class="distribution-point" title="Caiman Habitat"/>
+                    <circle cx="300" cy="280" r="8" fill="#a29bfe" class="distribution-point" title="Spider Monkey"/>
+                    <circle cx="500" cy="350" r="8" fill="#fd79a8" class="distribution-point" title="Tapir Range"/>
+                    <circle cx="380" cy="250" r="8" fill="#fdcb6e" class="distribution-point" title="Armadillo Habitat"/>
+                    <circle cx="450" cy="400" r="8" fill="#55efc4" class="distribution-point" title="Uakari Territory"/>
+                    <circle cx="520" cy="200" r="8" fill="#fab1a0" class="distribution-point" title="Lion Tamarin"/>
+                    
+                    <!-- Legend -->
+                    <text x="80" y="570" font-size="12" fill="#333">Amazon Rainforest</text>
+                    <rect x="70" y="560" width="10" height="10" fill="url(#rainforest)"/>
+                    <circle cx="220" cy="565" r="4" fill="#ff6b6b"/>
+                    <text x="230" y="570" font-size="12" fill="#333">Species Distribution Points</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- References Section -->
+    <section class="references" id="references">
+        <div class="container">
+            <h2 class="section-title">Scientific References</h2>
+            <div class="references-content">
+                <ul>
+                    <li><strong>IUCN Red List of Threatened Species</strong> - International Union for Conservation of Nature. www.iucnredlist.org</li>
+                    <li><strong>WWF - Amazon Rainforest</strong> - World Wildlife Fund Conservation Reports. www.wwf.org</li>
+                    <li><strong>National Geographic - Amazon Biodiversity</strong> - Scientific articles and conservation data. www.nationalgeographic.org</li>
+                    <li><strong>Rainforest Alliance - Amazon Species Conservation</strong> - Research and conservation initiatives. www.rainforest-alliance.org</li>
+                    <li><strong>Brazilian Institute of Environment and Renewable Natural Resources (IBAMA)</strong> - Official biodiversity data. www.ibama.gov.br</li>
+                    <li><strong>Smithsonian National Zoo - Amazon Conservation</strong> - Species research and breeding programs. www.si.edu</li>
+                    <li><strong>Conservation International - Biodiversity Hotspots</strong> - Amazon ecosystem research. www.conservation.org</li>
+                    <li><strong>Amazon Conservation Association</strong> - Field research and conservation strategies. www.amazonconservation.org</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Species Details -->
+    <div id="speciesModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Amazon Endangered Species Research Portal. All rights reserved.</p>
+            <p>Dedicated to the conservation of Amazon biodiversity.</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
